@@ -1,0 +1,145 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.myuser</groupId>
+  <artifactId>uniqueid-event-handler</artifactId>
+  <version>1.0.0</version>
+  <packaging>bundle</packaging>
+
+  <name>UniqueID Event Handler (WSO2 IS 7)</name>
+
+  <properties>
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <!-- You MUST align these with your IS7 pack (plugins folder) if you hit conflicts -->
+    <identity.event.version>7.0.115</identity.event.version>
+    <identity.core.version>7.0.115</identity.core.version>
+
+    <!-- WSO2 User Core is in org.wso2.carbon group -->
+    <carbon.user.core.version>4.10.115</carbon.user.core.version>
+
+<!--    <slf4j.version>1.7.36</slf4j.version>-->
+    <maven.bundle.plugin.version>5.1.9</maven.bundle.plugin.version>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>wso2-public</id>
+      <name>WSO2 Public</name>
+      <url>https://maven.wso2.org/nexus/content/repositories/public/</url>
+      <releases><enabled>true</enabled></releases>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+    <repository>
+      <id>wso2-releases</id>
+      <name>WSO2 Releases</name>
+      <url>https://maven.wso2.org/nexus/content/repositories/releases/</url>
+      <releases><enabled>true</enabled></releases>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+  </repositories>
+
+  <pluginRepositories>
+    <pluginRepository>
+      <id>wso2-public-plugins</id>
+      <url>https://maven.wso2.org/nexus/content/repositories/public/</url>
+      <releases><enabled>true</enabled></releases>
+      <snapshots><enabled>false</enabled></snapshots>
+    </pluginRepository>
+  </pluginRepositories>
+
+  <dependencies>
+    <!-- Identity Event -->
+    <dependency>
+      <groupId>org.wso2.carbon.identity.framework</groupId>
+      <artifactId>org.wso2.carbon.identity.event</artifactId>
+      <version>${identity.event.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Identity Core -->
+    <dependency>
+      <groupId>org.wso2.carbon.identity.framework</groupId>
+      <artifactId>org.wso2.carbon.identity.core</artifactId>
+      <version>${identity.core.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- User Core (needed for org.wso2.carbon.user.core.UserStoreManager) -->
+    <dependency>
+      <groupId>org.wso2.carbon</groupId>
+      <artifactId>org.wso2.carbon.user.core</artifactId>
+      <version>${carbon.user.core.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Logging API -->
+    <dependency>
+      <groupId>commons-logging</groupId>
+      <artifactId>commons-logging</artifactId>
+      <version>1.2</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.wso2.carbon</groupId>
+      <artifactId>org.wso2.carbon.ndatasource.core</artifactId>
+      <version>4.10.115</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.felix</groupId>
+        <artifactId>maven-bundle-plugin</artifactId>
+        <version>5.1.9</version>
+        <extensions>true</extensions>
+        <configuration>
+          <instructions>
+            <Bundle-SymbolicName>${project.groupId}.${project.artifactId}</Bundle-SymbolicName>
+            <Bundle-Name>${project.name}</Bundle-Name>
+            <Bundle-Version>${project.version}</Bundle-Version>
+            <Bundle-RequiredExecutionEnvironment>JavaSE-11</Bundle-RequiredExecutionEnvironment>
+
+            <Bundle-Activator>com.myuser.uniqueid.Activator</Bundle-Activator>
+
+            <Export-Package>com.myuser.uniqueid</Export-Package>
+
+            <Import-Package>
+              !org.slf4j.*,
+              !java.*,
+              !javax.*,
+              org.apache.commons.logging.*,
+              org.osgi.framework.*,
+              org.wso2.carbon.identity.event.*,
+              org.wso2.carbon.user.api.*,
+              org.wso2.carbon.user.core.*,
+              *
+            </Import-Package>
+
+            <!-- IMPORTANT: remove Service-Component header if it exists -->
+            <_removeheaders>Service-Component,Require-Capability</_removeheaders>
+          </instructions>
+
+        </configuration>
+      </plugin>
+
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <source>${maven.compiler.source}</source>
+          <target>${maven.compiler.target}</target>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
