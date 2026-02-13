@@ -40,14 +40,18 @@ Following needs to be added to deployment.toml file, You can use any database as
 Following table and insert has to be added the above configured DB.
 
     CREATE TABLE IF NOT EXISTS unique_id_seq (
-      tenant_domain VARCHAR(255) NOT NULL PRIMARY KEY,
-      current_val   BIGINT NOT NULL
-    );
+    id BIGSERIAL PRIMARY KEY,
+    tenant_domain VARCHAR(255) NOT NULL,
+    username VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+To update the auto increment to value you desire
 
 
-    INSERT INTO unique_id_seq (tenant_domain, current_val)
-    SELECT 'test.com', 100000
-    WHERE NOT EXISTS (SELECT 1 FROM unique_id_seq WHERE tenant_domain = 'test.com');
+    SELECT pg_get_serial_sequence('unique_id_seq', 'id');
+
+    ALTER SEQUENCE unique_id_seq_id_seq RESTART WITH 2000;
 
 
 To compile to the project use the following command

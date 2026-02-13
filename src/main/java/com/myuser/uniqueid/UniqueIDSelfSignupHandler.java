@@ -102,7 +102,7 @@ public class UniqueIDSelfSignupHandler extends AbstractEventHandler {
                 return;
             }
 
-            long uniqueId = allocator.nextId(tenantDomain);
+            long uniqueId = allocator.nextId(tenantDomain, userName);
             String value = String.valueOf(uniqueId);
 
             coreUSM.setUserClaimValue(userName, cfg.getClaimExternalId(), value, null);
